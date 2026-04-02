@@ -15,7 +15,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setIsOpen(false);
+    if (isOpen) setIsOpen(false);
     // Scroll to top on every route change
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
@@ -24,6 +24,7 @@ export default function Navbar() {
     { name: 'HOME', path: '/' },
     { name: 'ABOUT', path: '/about' },
     { name: 'SERVICES', path: '/services' },
+    { name: 'GALLERY', path: '/gallery' },
     { name: 'CONTACT US', path: '/contact' },
   ];
 

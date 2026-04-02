@@ -1,50 +1,14 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import SectionHeading from '../components/ui/SectionHeading';
 import HeroSlider from '../components/HeroSlider';
 import ReviewsScroller from '../components/ui/ReviewsScroller';
+import Gallery from '../components/Gallery';
 import ScrollingText from '../components/ui/ScrollingText';
 import aboutImg from '../assets/about_img.png';
-import { CheckCircle2 } from 'lucide-react';
-
-const services = [
-  {
-    title: 'Residential Construction',
-    desc: 'We build custom homes tailored to your vision, lifestyle, and Vastu requirements. From planning to handover, we ensure quality at every step.',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    icon: '🏠',
-  },
-  {
-    title: 'Commercial Construction',
-    desc: 'State-of-the-art commercial spaces including offices, showrooms, and complexes — built for performance, durability, and modern aesthetics.',
-    image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80',
-    icon: '🏢',
-  },
-  {
-    title: 'Renovation & Remodeling',
-    desc: 'Transform your existing space with our premium renovation services. We upgrade structures, interiors, and exteriors to modern standards.',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
-    icon: '🔨',
-  },
-  {
-    title: 'Project Management',
-    desc: 'End-to-end project management ensuring smooth execution, on-time delivery, cost control, and full transparency throughout the build.',
-    image: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80',
-    icon: '📋',
-  },
-  {
-    title: 'Vastu Planning',
-    desc: 'Harmonise your living space with traditional Vastu Shastra principles integrated seamlessly into modern architectural design.',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
-    icon: '🧭',
-  },
-  {
-    title: 'Infrastructure Development',
-    desc: 'Heavy civil and infrastructure works including roads, drainage, compound works, and large-scale structural development.',
-    image: 'https://images.unsplash.com/photo-1590725121839-892b458a74fe?auto=format&fit=crop&w=800&q=80',
-    icon: '⚙️',
-  },
-];
+import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { servicesData } from '../data/services';
 
 export default function Home() {
   return (
@@ -53,7 +17,7 @@ export default function Home() {
       <HeroSlider />
 
       {/* ABOUT PREVIEW SECTION */}
-      <section className="py-24 bg-white relative">
+      <section className="py-10 bg-white relative">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
             {/* Image Side */}
@@ -146,7 +110,7 @@ export default function Home() {
           </div>
 
           <div className="flex overflow-x-auto md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12 md:pb-0 snap-x snap-mandatory scrollbar-hide">
-            {services.map((service, idx) => (
+            {servicesData.map((service, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
@@ -155,43 +119,44 @@ export default function Home() {
                 transition={{ delay: idx * 0.1 }}
                 className="group relative overflow-hidden rounded-sm aspect-[4/3] cursor-pointer shadow-lg shrink-0 w-[85vw] sm:w-[400px] md:w-auto snap-center"
               >
-                {/* Background Image */}
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="absolute inset-0 w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-700 ease-in-out"
-                />
+                <Link to={`/services/${service.slug}`}>
+                  {/* Background Image */}
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="absolute inset-0 w-full h-full object-cover transform scale-100 group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                  />
 
-                {/* Always-visible gradient + title at bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-all duration-500 group-hover:from-brand-navy/95 group-hover:via-brand-navy/80 group-hover:to-brand-navy/50 z-10" />
+                  {/* Always-visible gradient + title at bottom */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-all duration-500 group-hover:from-brand-navy/95 group-hover:via-brand-navy/80 group-hover:to-brand-navy/50 z-10" />
 
-                {/* Icon — visible always */}
-                <div className="absolute top-5 left-5 z-20 text-3xl bg-white/10 backdrop-blur-sm p-3 rounded-md border border-white/20 group-hover:bg-brand-gold group-hover:scale-110 transition-all duration-300">
-                  {service.icon}
-                </div>
-
-                {/* Bottom content — always visible title */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
-                  <h3 className="text-white font-bold text-xl mb-2 group-hover:text-brand-gold transition-colors duration-300">
-                    {service.title}
-                  </h3>
-
-                  {/* Description — slides up on hover */}
-                  <div className="overflow-hidden max-h-0 group-hover:max-h-40 transition-all duration-500 ease-in-out">
-                    <p className="text-gray-200 text-sm leading-relaxed mb-4">
-                      {service.desc}
-                    </p>
-                    <a
-                      href="/services"
-                      className="inline-flex items-center gap-2 text-brand-gold text-sm font-bold uppercase tracking-wider hover:gap-4 transition-all"
-                    >
-                      Learn More <span>→</span>
-                    </a>
+                  {/* Icon — visible always */}
+                  <div className="absolute top-5 left-5 z-20 text-3xl bg-white/10 backdrop-blur-sm p-3 rounded-md border border-white/20 group-hover:bg-brand-gold group-hover:scale-110 transition-all duration-300">
+                    <service.icon size={28} className="text-white group-hover:text-brand-navy" />
                   </div>
 
-                  {/* Gold underline */}
-                  <div className="w-8 h-0.5 bg-brand-gold mt-2 group-hover:w-full transition-all duration-500" />
-                </div>
+                  {/* Bottom content — always visible title */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
+                    <h3 className="text-white font-bold text-xl mb-2 group-hover:text-brand-gold transition-colors duration-300">
+                      {service.title}
+                    </h3>
+
+                    {/* Description — slides up on hover */}
+                    <div className="overflow-hidden max-h-0 group-hover:max-h-40 transition-all duration-500 ease-in-out">
+                      <p className="text-gray-200 text-sm leading-relaxed mb-4">
+                        {service.desc}
+                      </p>
+                      <div
+                        className="inline-flex items-center gap-2 text-brand-gold text-sm font-bold uppercase tracking-wider hover:gap-4 transition-all"
+                      >
+                        Learn More <ArrowRight size={16} />
+                      </div>
+                    </div>
+
+                    {/* Gold underline */}
+                    <div className="w-8 h-0.5 bg-brand-gold mt-2 group-hover:w-full transition-all duration-500" />
+                  </div>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -226,6 +191,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* GALLERY SECTION */}
+      <Gallery />
 
       {/* AUTO-SCROLLING REVIEWS */}
       <ReviewsScroller />
