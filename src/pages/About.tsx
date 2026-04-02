@@ -1,6 +1,6 @@
 import SectionHeading from '../components/ui/SectionHeading';
 import aboutImg from '../assets/about_img.png';
-import { Target, Users, Shield, Award, MapPin, Phone, Mail } from 'lucide-react';
+import { Target, Users, Shield, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function About() {
@@ -17,7 +17,7 @@ export default function About() {
       <div className="bg-brand-navy pt-40 pb-24 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
         <div className="container mx-auto px-6 lg:px-12 text-center relative z-10">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl md:text-6xl font-extrabold mb-6"
@@ -57,10 +57,10 @@ export default function About() {
 
             <div className="lg:w-1/2 relative">
               <div className="relative rounded-lg overflow-hidden group shadow-2xl">
-                <img 
-                  src={aboutImg} 
-                  alt="SVS Project Delivery" 
-                  className="w-full h-auto object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700" 
+                <img
+                  src={aboutImg}
+                  alt="SVS Project Delivery"
+                  className="w-full h-auto object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
               {/* Floating Badge */}
@@ -76,7 +76,7 @@ export default function About() {
       <section className="py-24 bg-brand-gray">
         <div className="container mx-auto px-6 lg:px-12">
           <SectionHeading subtitle="The SVS Way" title="Our Proven Construction Process" centered />
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
             {steps.map((step, i) => (
               <motion.div
@@ -118,7 +118,7 @@ export default function About() {
               { icon: <Users className="w-10 h-10" />, title: 'Dedication', desc: '24/7 support and on-site commitment till project handover.' },
               { icon: <Award className="w-10 h-10" />, title: 'Excellence', desc: 'Craftsmanship that exceeds international quality standards.' },
             ].map((val, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
