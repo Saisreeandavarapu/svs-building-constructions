@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #0A192F;
+  --color-brand-gold: #FACC15;
+  --color-brand-gray: #F8FAFC;
+  --color-brand-text: #1E293B;
+  --color-brand-textmuted: #475569;
+  --font-serif: "Montserrat", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+body {
+  @apply bg-white text-brand-text font-sans antialiased;
+}
+
+h1, h2, h3, .font-branding {
+  @apply font-serif uppercase tracking-tight;
+}
+
+/* Base global overrides */
+html {
+  scroll-behavior: smooth;
+}
